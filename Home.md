@@ -102,3 +102,11 @@ Can produce realistic images that closely resembles LK dataset, but fails to ref
 - Diffusion with OCR loss model
 
 Code has been written but not run with google vision OCR. Not enough testing done on this.
+
+On trying cddpm we saw above most were producing good images but without the content of input.
+This might be because the loss function is not incentivised to produce content of input condition. We were using MSE loss function above which incentivises to produce realistic images and doesn't focus on input condition to be reflected. We were just hoping the model will learn on its own to reflect the input content, but after testing them we now know model is not doing it.
+
+So we come up with a better loss function which has more incentive to reflect condition content.
+We use OCR to detect the characters printed by the model along with MSE. and then back propagate to reduce the distance of the input condition text and the generated text.
+
+This is yet to be tested with google vision OCR. We need to try it.
