@@ -51,7 +51,7 @@ When running these codes, you will need to download the LK dataset separately fr
 
 
 ## Detailed Summary of each experiment:
-- Simple Diffusion model on glyphs
+### - Simple Diffusion model on glyphs
 
  Diffusions are known best for its ability to produce realistic, diverse, high quailty images.
  So we do just that and create the good quality glyph images with all the properties above.
@@ -62,7 +62,7 @@ When running these codes, you will need to download the LK dataset separately fr
  If we want to follow this method of creating sentence image by appending glyph images, then first step will be to use conditional ddpm model, this will give us control of which glyph is printed. And since simple ddpm is producing good images, its sure cddpm will do the same.
 
 
-- Simple UNET model for img2img translation
+### - Simple UNET model for img2img translation
 
 We try out a simpler model of UNETs. Aim was to do image translation from monlam font generated transcription image to LK style image.
 
@@ -79,7 +79,7 @@ It is far from the style of LK dataset.
 
 But one possible solution may be to modify the dataset. If we use annotators to align the computer font image characters with the one in LK image, then we can make use of MSE loss properly as pixel wise comparison will be valid then.
 
-- Conditional DDPM model with Img condition
+### - Conditional DDPM model with Img condition
 
 Can produce realistic images that closely resembles LK dataset, but fails to reflect the content of condition.
 
@@ -87,7 +87,7 @@ Model learns to generate realistic images after seeing so many LK images. It pro
 It doesn't make use of the condition at all. This might be because the problem of producing sentences may be too complex.
 Maybe we can try it on words first.
 
-- Conditional DDPM model with vector condition
+### - Conditional DDPM model with vector condition
 
 Can produce realistic images that closely resembles LK dataset, but fails to reflect the content of condition.
 
@@ -95,11 +95,11 @@ Model learns to generate realistic images after seeing so many LK images. It pro
 It doesn't reflect the contents of condition at all. This might be because the problem of producing sentences may be too complex.
 Maybe we can try it on words first.
 
-- Diffusion with discriminator model
+### - Diffusion with discriminator model
 
 Can produce realistic images that closely resembles LK dataset, but fails to reflect the content of condition.
 
-- Diffusion with OCR loss model
+### - Diffusion with OCR loss model
 
 Code has been written but not run with google vision OCR. Not enough testing done on this.
 
